@@ -85,3 +85,32 @@ displayCompany(company);
 
 // Exo. 4
 // company.name = "John Wick";
+
+/*________________________________________________*/
+
+/* Pick<T, K> */
+// Exo. 1
+interface Employee {
+  id: number;
+  name: string;
+  email: string;
+  department: string;
+  salary: number;
+}
+
+// Exo. 2
+type EmployeeInfo = Pick<Employee, "id" | "name" | "department">;
+
+// Exo. 3
+const employeeInfo: EmployeeInfo = {
+  id: 1,
+  name: "John DOE",
+  department: "IT",
+};
+
+// Exo. 4
+function displayEmployee(employee: EmployeeInfo): void {
+  console.log(employee);
+}
+
+displayEmployee(employeeInfo);
