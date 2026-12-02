@@ -1,3 +1,4 @@
+/* Partial<T> */
 // Exo. 1
 interface Task {
   id: number;
@@ -24,3 +25,30 @@ updateTask(1, {
 });
 
 updateTask(2, taskUpdate);
+
+/*________________________________________________*/
+
+/* Partial<T> */
+// Exo. 1
+interface Product {
+  id: number;
+  name: string;
+  description?: string;
+  price: number;
+  stock?: number;
+}
+
+// Exo. 2
+const completeProduct: Required<Product> = {
+  id: 1,
+  name: "Nike Air",
+  description: "New Jordan Nike Air 2026",
+  price: 240,
+  stock: 42,
+};
+
+// Exo. 3
+function displayProduct(product: Required<Product>): void {
+  console.log(product);
+}
+displayProduct(completeProduct);
