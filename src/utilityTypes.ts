@@ -1,3 +1,10 @@
+/**
+ * UTILITY TYPE
+ * - Partial<T>
+ * - Required<T>
+ * - Readonly<T>
+ */
+
 /* Partial<T> */
 // Exo. 1
 interface Task {
@@ -18,17 +25,15 @@ const taskUpdate: Partial<Task> = {
 function updateTask(id: number, value: Partial<Task>): void {
   console.log(id, "and", value);
 }
-
 updateTask(1, {
   title: "Learn TypeScript",
   status: "completed",
 });
-
 updateTask(2, taskUpdate);
 
 /*________________________________________________*/
 
-/* Partial<T> */
+/* Required<T> */
 // Exo. 1
 interface Product {
   id: number;
@@ -52,3 +57,31 @@ function displayProduct(product: Required<Product>): void {
   console.log(product);
 }
 displayProduct(completeProduct);
+
+/*________________________________________________*/
+
+/* Readonly<T> */
+// Exo. 1
+interface Company {
+  id: number;
+  name: string;
+  country: string;
+  employees: number;
+}
+
+// Exo. 2
+const company: Readonly<Company> = {
+  id: 1,
+  name: "John DOE",
+  country: "London",
+  employees: 34,
+};
+
+// Exo. 3
+function displayCompany(company: Readonly<Company>): void {
+  console.log(company);
+}
+displayCompany(company);
+
+// Exo. 4
+// company.name = "John Wick";
