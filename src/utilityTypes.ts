@@ -114,3 +114,31 @@ function displayEmployee(employee: EmployeeInfo): void {
 }
 
 displayEmployee(employeeInfo);
+
+/*________________________________________________*/
+
+/* Omit<T, K> */
+// Exo. 1
+interface Course {
+  id: number;
+  title: string;
+  description: string;
+  duration: number;
+  instructor: string;
+}
+
+// Exo. 2
+type CoursePreview = Omit<Course, "description" | "instructor">;
+
+// Exo. 3
+const coursePreview: CoursePreview = {
+  id: 1,
+  title: "System Administration",
+  duration: 2,
+};
+
+// Exo. 4
+function displayCourse(course: CoursePreview): void {
+  console.log(course);
+}
+displayCourse(coursePreview);
