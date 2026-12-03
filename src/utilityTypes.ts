@@ -112,7 +112,6 @@ const employeeInfo: EmployeeInfo = {
 function displayEmployee(employee: EmployeeInfo): void {
   console.log(employee);
 }
-
 displayEmployee(employeeInfo);
 
 /*________________________________________________*/
@@ -142,3 +141,24 @@ function displayCourse(course: CoursePreview): void {
   console.log(course);
 }
 displayCourse(coursePreview);
+
+/*________________________________________________*/
+
+/* Record<T, K> */
+// Exo. 1
+type MonthSales = Record<"january" | "february" | "march", number>;
+
+// Exo. 2
+const sales: MonthSales = {
+  january: 120000,
+  february: 95000,
+  march: 150000,
+};
+
+// Exo. 3
+function displaySales(data: MonthSales): void {
+  console.log(data);
+}
+
+// Exo. 4
+displaySales(sales);
