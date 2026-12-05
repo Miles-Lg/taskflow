@@ -143,3 +143,34 @@ motor.displaySpeed();
 // Exo. 4
 // motor.speed;
 // motor.engineCapacity;
+
+//--------------------------------------------
+// Parameter Properties
+class SmartWatch {
+  // Exo. 1
+  constructor(
+    public model: string,
+    private battery: number,
+    protected price: number,
+  ) {}
+
+  // Exo. 2
+  displayModel(): void {
+    console.log(`Smartwatch model: ${this.model}`);
+  }
+
+  displayDetails(): void {
+    console.log(
+      `Smartwatch details - Model: ${this.model}. Battery: ${this.battery}. Price: ${this.price}`,
+    );
+  }
+}
+
+// Exo. 3
+const watch = new SmartWatch("Galaxy Watch 7", 425, 150000);
+watch.displayModel();
+watch.displayDetails();
+
+// Exo. 4
+// watch.battery
+// watch.price;
