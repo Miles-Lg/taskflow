@@ -63,3 +63,38 @@ const book1 = new LibraryBook("Rich Dad & Poor Dad", "Robert T", true);
 book1.borrowBook();
 book1.borrowBook();
 book1.returnBook();
+
+//--------------------------------------------
+// Protected & extends
+// Exo. 1
+class Employee {
+  name: string;
+  age: number;
+
+  constructor(name: string, age: number) {
+    this.name = name;
+    this.age = age;
+  }
+
+  introduce(): void {
+    console.log(`My name is ${this.name}. I'm ${this.age} years old`);
+  }
+}
+
+// Exo. 2
+class Designer extends Employee {
+  specialty: string;
+  constructor(name: string, age: number, specialty: string) {
+    super(name, age);
+    this.specialty = specialty;
+  }
+
+  createDesign(): void {
+    console.log(`I'm doing ${this.specialty}`);
+  }
+}
+
+// Exo. 3
+const designer = new Designer("Alex", 24, "UI/UX Design");
+designer.introduce();
+designer.createDesign();
