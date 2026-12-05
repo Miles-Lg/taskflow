@@ -25,3 +25,41 @@ class BankAccount {
 const newAccount = new BankAccount("ACC-2026-001", "John Smith", 50000);
 newAccount.deposit(15000);
 newAccount.displayBalance();
+
+//-------------------------------------------------------
+// Access modifier
+class LibraryBook {
+  // Exo. 1
+  public title: string;
+  public author: string;
+  private available: boolean;
+
+  // Exo. 2
+  constructor(title: string, author: string, available: boolean) {
+    this.title = title;
+    this.author = author;
+    this.available = available;
+  }
+
+  // Exo. 3
+  borrowBook(): void {
+    if (this.available) {
+      this.available = false;
+      console.log(
+        `Here's the book you want. Title: ${this.title} written by ${this.author}`,
+      );
+    } else {
+      console.log("Can't process. The book is already taken");
+    }
+  }
+
+  returnBook(): void {
+    this.available = true;
+    console.log("The book is now available to borrow");
+  }
+}
+
+const book1 = new LibraryBook("Rich Dad & Poor Dad", "Robert T", true);
+book1.borrowBook();
+book1.borrowBook();
+book1.returnBook();
