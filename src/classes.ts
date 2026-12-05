@@ -65,7 +65,7 @@ book1.borrowBook();
 book1.returnBook();
 
 //--------------------------------------------
-// Protected & extends
+// Extends
 // Exo. 1
 class Employee {
   name: string;
@@ -98,3 +98,48 @@ class Designer extends Employee {
 const designer = new Designer("Alex", 24, "UI/UX Design");
 designer.introduce();
 designer.createDesign();
+
+//--------------------------------------------
+// Protected
+// Exo. 1
+class Vehicle {
+  public brand: string;
+  protected speed: number;
+
+  constructor(brand: string, speed: number) {
+    this.brand = brand;
+    this.speed = speed;
+  }
+
+  displayBrand(): void {
+    console.log(`Your brand is ${this.brand}`);
+  }
+}
+
+// Exo. 2
+class Motorcycle extends Vehicle {
+  private engineCapacity: number;
+
+  constructor(brand: string, speed: number, engineCapacity: number) {
+    super(brand, speed);
+    this.engineCapacity = engineCapacity;
+  }
+
+  accelerate(amount: number): void {
+    this.speed += amount;
+  }
+
+  displaySpeed(): void {
+    console.log(`The speed is: ${this.speed}`);
+  }
+}
+
+// Exo. 3
+const motor = new Motorcycle("Yamaha", 80, 600);
+motor.displayBrand();
+motor.accelerate(30);
+motor.displaySpeed();
+
+// Exo. 4
+// motor.speed;
+// motor.engineCapacity;
