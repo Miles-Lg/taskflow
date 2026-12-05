@@ -219,7 +219,7 @@ class TemperatureSensor {
   // Exo. 4
   set temperature(newTemperature: number) {
     if (newTemperature < -273.15) {
-      throw new Error("Temperature cannot be below absolute zero");
+      console.log("Temperature cannot be below absolute zero");
     }
     this._temperature = newTemperature;
   }
@@ -232,3 +232,26 @@ temp.temperature = 30;
 console.log(temp.temperature);
 temp.temperature = -300;
 console.log(temp.temperature);
+
+//--------------------------------------------
+// Static key
+class CurrencyConverter {
+  // Exo. 1
+  static exchangeRate: number = 600;
+
+  // Exo. 2
+  static toUSD(amount: number): number {
+    return amount / this.exchangeRate;
+  }
+
+  static toXAF(amount: number): number {
+    return amount * this.exchangeRate;
+  }
+}
+
+// Exo. 3
+console.log(CurrencyConverter.toUSD(120000));
+console.log(CurrencyConverter.toXAF(200));
+
+// const currency = new CurrencyConverter()
+// currency.toUSD(154400)
