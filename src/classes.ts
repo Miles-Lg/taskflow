@@ -174,3 +174,33 @@ watch.displayDetails();
 // Exo. 4
 // watch.battery
 // watch.price;
+
+//--------------------------------------------
+// Readonly with class
+class Passport {
+  // Exo. 1
+  constructor(
+    public readonly number: string,
+    public holder: string,
+    public readonly country: string,
+    private readonly expirationYear: number,
+  ) {}
+
+  //Exo. 2
+  displayPassport(): void {
+    console.log(`Passport information - 
+      Number: ${this.number}.
+      Holder: ${this.holder}.
+      Country: ${this.country}.
+      Expiration Year: ${this.expirationYear}
+      `);
+  }
+}
+// Exo. 3
+const passport = new Passport("CG-2026-001", "Alex Martin", "Congo", 2030);
+passport.displayPassport();
+
+// Exo. 4
+// passport.holder = "Tim SMITH";
+// passport.number = "UK-2026-007";
+// passport.country = "United Kingdom";
