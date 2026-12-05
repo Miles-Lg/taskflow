@@ -204,3 +204,31 @@ passport.displayPassport();
 // passport.holder = "Tim SMITH";
 // passport.number = "UK-2026-007";
 // passport.country = "United Kingdom";
+
+//--------------------------------------------
+// Getter & Setter
+class TemperatureSensor {
+  // Exo. 1 & 2
+  constructor(private _temperature: number) {}
+
+  // Exo. 3
+  get temperature(): number {
+    return this._temperature;
+  }
+
+  // Exo. 4
+  set temperature(newTemperature: number) {
+    if (newTemperature < -273.15) {
+      throw new Error("Temperature cannot be below absolute zero");
+    }
+    this._temperature = newTemperature;
+  }
+}
+
+// Exo. 5
+const temp = new TemperatureSensor(25);
+console.log(temp.temperature);
+temp.temperature = 30;
+console.log(temp.temperature);
+temp.temperature = -300;
+console.log(temp.temperature);
