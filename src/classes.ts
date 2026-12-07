@@ -255,3 +255,25 @@ console.log(CurrencyConverter.toXAF(200));
 
 // const currency = new CurrencyConverter()
 // currency.toUSD(154400)
+
+//--------------------------------------------
+// Abstract class
+abstract class DeliveryService {
+  constructor(protected destination: string) {}
+
+  abstract calculateCost(distance: number): number;
+
+  displayDestination(): void {
+    console.log(this.destination);
+  }
+}
+
+class BikeDelivery extends DeliveryService {
+  calculateCost(distance: number): number {
+    return distance * 150;
+  }
+}
+
+const newBike = new BikeDelivery("Vancouver");
+console.log(newBike.calculateCost(15));
+newBike.displayDestination();
