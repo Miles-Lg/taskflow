@@ -277,3 +277,27 @@ class BikeDelivery extends DeliveryService {
 const newBike = new BikeDelivery("Vancouver");
 console.log(newBike.calculateCost(15));
 newBike.displayDestination();
+
+//--------------------------------------------
+// Implements class
+interface Playable {
+  name: string;
+  play(): void;
+  stop(): void;
+}
+
+class AudioPlayer implements Playable {
+  constructor(public name: string) {}
+
+  play(): void {
+    console.log(`Lecture de : ${this.name}`);
+  }
+
+  stop(): void {
+    console.log(`Arrêt de : ${this.name}`);
+  }
+}
+
+const newAudio = new AudioPlayer("Ricardo");
+newAudio.play();
+newAudio.stop();
