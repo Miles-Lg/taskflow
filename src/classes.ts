@@ -379,3 +379,49 @@ test.updateData(425000);
 test2.updateData("TaskFlow 2.0");
 test3.updateData(false);
 console.log(test, test2, test3);
+
+//-------------------------------------------------------------------//
+// decorators de class
+function ClassInfo(constructor: Function) {
+  console.log("Classe détectée :", constructor.name);
+}
+
+@ClassInfo
+class BankAccounts {
+  owner;
+  constructor(owner: string) {
+    this.owner = owner;
+  }
+}
+const account = new BankAccounts("John DOE");
+console.log(account);
+
+// decorators de méthode
+function MethodInfo(
+  target: any,
+  propertyKey: string,
+  descriptor: PropertyDescriptor,
+) {
+  console.log("Méthode exécutée :", propertyKey);
+}
+
+class SavingsAccount {
+  @MethodInfo
+  deposit(): void {
+    console.log("Dépôt effectué");
+  }
+}
+const acc = new SavingsAccount();
+acc.deposit();
+
+// Decorator with params
+function Entity(name: string) {
+  return function (constructor: Function) {
+    console.log("Entité enregistrée :", name);
+    console.log("Classe concernée :", constructor.name);
+  };
+}
+
+@Entity("Transaction")
+class TransactionModel {}
+const transaction = new TransactionModel();
