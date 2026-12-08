@@ -469,3 +469,20 @@ const api: ResourceRoute = "/api/users";
 type Action = "create" | "update" | "delete";
 type ActionEvent = `on${Capitalize<Action>}`;
 const action: ActionEvent = "onUpdate";
+
+//------------------------------------------------------------------
+// Conditional Types
+// Exo. 1
+type IsNumber<T> = T extends number ? true : false;
+type A = IsNumber<string>;
+type B = IsNumber<number>;
+
+// Exo. 2
+type MessageType<T> = T extends string
+  ? "Text message"
+  : T extends number
+    ? "Numeric message"
+    : "Unknown message";
+
+// Exo. 3
+type ArrayElement<T> = T extends readonly (infer U)[] ? U : never;
