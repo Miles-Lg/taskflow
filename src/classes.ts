@@ -301,3 +301,81 @@ class AudioPlayer implements Playable {
 const newAudio = new AudioPlayer("Ricardo");
 newAudio.play();
 newAudio.stop();
+
+// implements multiple interface
+interface Powerable {
+  turnOn(): void;
+  turnOff(): void;
+}
+
+interface Rechargeable {
+  charge(): void;
+}
+
+class ElectricScooter implements Powerable, Rechargeable {
+  turnOn(): void {
+    console.log("Trottinette allumée");
+  }
+
+  turnOff(): void {
+    console.log("Trottinette éteinte");
+  }
+
+  charge(): void {
+    console.log("Recharge en cours");
+  }
+}
+const newScooter = new ElectricScooter();
+newScooter.turnOn();
+newScooter.turnOff();
+newScooter.charge();
+
+//-------------------------------------
+// method override
+class Employees {
+  constructor(public name: string) {}
+
+  work(): void {
+    console.log("L'employé travaille");
+  }
+}
+
+class Developer extends Employees {
+  override work(): void {
+    console.log("Le développeur écrit du code");
+  }
+}
+
+class Designers extends Employees {
+  override work(): void {
+    console.log("Le designer crée des interfaces");
+  }
+}
+
+const dev = new Developer("John DOE");
+const gd = new Designers("John SMITH");
+dev.work();
+gd.work();
+
+//---------------------------------------
+// Generic class
+class DataContainer<T> {
+  constructor(private data: T) {}
+
+  getData(): T {
+    return this.data;
+  }
+
+  updateData(newData: T): void {
+    this.data = newData;
+  }
+}
+const test = new DataContainer<number>(500);
+const test2 = new DataContainer<string>("TaskFlow");
+const test3 = new DataContainer<boolean>(true);
+console.log(test, test2, test3);
+//-------------------------//
+test.updateData(425000);
+test2.updateData("TaskFlow 2.0");
+test3.updateData(false);
+console.log(test, test2, test3);
