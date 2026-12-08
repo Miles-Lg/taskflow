@@ -425,3 +425,30 @@ function Entity(name: string) {
 @Entity("Transaction")
 class TransactionModel {}
 const transaction = new TransactionModel();
+
+//-------------------------------------------------------------
+// Namespace
+namespace Inventory {
+  export interface Item {
+    id: number;
+    name: string;
+    price: number;
+  }
+
+  export function displayItem(item: Item): void {
+    console.log(`Name: ${item.name}. Price: ${item.price}`);
+  }
+
+  export function calculateTotal(price: number, quantity: number): number {
+    return price * quantity;
+  }
+}
+
+const article: Inventory.Item = {
+  id: 1,
+  name: "book",
+  price: 3,
+};
+
+Inventory.displayItem(article);
+console.log(Inventory.calculateTotal(article.price, 5));
