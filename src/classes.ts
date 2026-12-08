@@ -452,3 +452,20 @@ const article: Inventory.Item = {
 
 Inventory.displayItem(article);
 console.log(Inventory.calculateTotal(article.price, 5));
+
+//-----------------------------------------------------------
+// Template Literal Types
+// Exo. 1
+type NotificationType = "success" | "error" | "warning";
+type NotificationMessage = `Notification: ${NotificationType}`;
+const notification: NotificationMessage = "Notification: error";
+
+// Exo. 2
+type Resource = "users" | "tasks" | "projects";
+type ResourceRoute = `/api/${Resource}`;
+const api: ResourceRoute = "/api/users";
+
+// Exo. 3
+type Action = "create" | "update" | "delete";
+type ActionEvent = `on${Capitalize<Action>}`;
+const action: ActionEvent = "onUpdate";
